@@ -329,12 +329,12 @@ func (a *App) handleAuthorizationCodeGrant(rctx request.CTX, oauthApp *model.OAu
 		return nil, model.NewAppError("GetOAuthAccessToken", "api.oauth.get_access_token.expired_code.app_error", nil, "", http.StatusForbidden)
 	}
 
-	if authData.RedirectUri != redirectURI {
-		return nil, model.NewAppError("GetOAuthAccessToken", "api.oauth.get_access_token.redirect_uri.app_error", nil, "", http.StatusBadRequest)
-	}
-
 	if err := a.validatePKCE(oauthApp, authData, codeVerifier); err != nil {
 		return nil, err
+	}
+
+	if authData.RedirectUri != redirectURI {
+		return nil, model.NewAppError("GetOAuthAccessToken", "api.oauth.get_access_token.redirect_uri.app_error", nil, "", http.StatusBadRequest)
 	}
 
 	user, nErr := a.Srv().Store().User().Get(context.Background(), authData.UserId)
@@ -356,14 +356,14 @@ func (a *App) handleAuthorizationCodeGrant(rctx request.CTX, oauthApp *model.OAu
 }
 
 func (a *App) handleRefreshTokenGrant(rctx request.CTX, oauthApp *model.OAuthApp, refreshToken string) (*model.AccessResponse, *model.AppError) {
-	// Validate that this client can use refresh token grant type
-	if err := oauthApp.ValidateForGrantType(model.RefreshTokenGrantType, oauthApp.ClientSecret, ""); err != nil {
-		return nil, err
-	}
-
 	accessData, nErr := a.Srv().Store().OAuth().GetAccessDataByRefreshToken(refreshToken)
 	if nErr != nil {
 		return nil, model.NewAppError("GetOAuthAccessToken", "api.oauth.get_access_token.refresh_token.app_error", nil, "", http.StatusNotFound).Wrap(nErr)
+	}
+
+	// Validate that this client can use refresh token grant type
+	if err := oauthApp.ValidateForGrantType(model.RefreshTokenGrantType, oauthApp.ClientSecret, ""); err != nil {
+		return nil, err
 	}
 
 	user, nErr := a.Srv().Store().User().Get(context.Background(), accessData.UserId)
@@ -392,15 +392,10 @@ func (a *App) handleExistingAccessData(rctx request.CTX, oauthApp *model.OAuthAp
 		return a.newSessionUpdateToken(rctx, oauthApp, accessData, user)
 	}
 
-	refreshToken := accessData.RefreshToken
-	if oauthApp.IsPublicClient() {
-		refreshToken = ""
-	}
-
 	return &model.AccessResponse{
 		AccessToken:      accessData.Token,
 		TokenType:        model.AccessTokenType,
-		RefreshToken:     refreshToken,
+		RefreshToken:     accessData.RefreshToken,
 		ExpiresInSeconds: int32((accessData.ExpiresAt - model.GetMillis()) / 1000),
 	}, nil
 }
@@ -430,15 +425,10 @@ func (a *App) createNewAccessData(rctx request.CTX, oauthApp *model.OAuthApp, us
 		return nil, model.NewAppError("GetOAuthAccessToken", "api.oauth.get_access_token.internal_saving.app_error", nil, "", http.StatusInternalServerError).Wrap(nErr)
 	}
 
-	refreshTokenResponse := accessData.RefreshToken
-	if oauthApp.IsPublicClient() {
-		refreshTokenResponse = ""
-	}
-
 	return &model.AccessResponse{
 		AccessToken:      session.Token,
 		TokenType:        model.AccessTokenType,
-		RefreshToken:     refreshTokenResponse,
+		RefreshToken:     accessData.RefreshToken,
 		ExpiresInSeconds: int32(*a.Config().ServiceSettings.SessionLengthSSOInHours * 60 * 60),
 	}, nil
 }
@@ -1132,11 +1122,11 @@ func (a *App) GetAuthorizationServerMetadata(rctx request.CTX) (*model.Authoriza
 }
 
 func (a *App) RegisterOAuthClient(rctx request.CTX, req *model.ClientRegistrationRequest, userID string) (*model.OAuthApp, *model.AppError) {
+	app := model.NewOAuthAppFromClientRegistration(req, userID)
+
 	if !*a.Config().ServiceSettings.EnableOAuthServiceProvider {
 		return nil, model.NewAppError("RegisterOAuthClient", "api.oauth.register_oauth_app.turn_off.app_error", nil, "", http.StatusNotImplemented)
 	}
-
-	app := model.NewOAuthAppFromClientRegistration(req, userID)
 
 	oauthApp, err := a.Srv().Store().OAuth().SaveApp(app)
 	if err != nil {

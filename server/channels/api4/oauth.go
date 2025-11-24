@@ -45,10 +45,10 @@ func createOAuthApp(c *Context, w http.ResponseWriter, r *http.Request) {
 
 	if !c.App.SessionHasPermissionTo(*c.AppContext.Session(), model.PermissionManageSystem) {
 		oauthApp.IsTrusted = false
+		oauthApp.IsDynamicallyRegistered = false
 	}
 
 	oauthApp.CreatorId = c.AppContext.Session().UserId
-	oauthApp.IsDynamicallyRegistered = false
 
 	rapp, err := c.App.CreateOAuthApp(&oauthApp)
 	if err != nil {

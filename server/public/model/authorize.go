@@ -201,13 +201,13 @@ func (ad *AuthData) VerifyPKCE(codeVerifier string) bool {
 		return false
 	}
 
-	// Validate code verifier format (unreserved characters from RFC 3986)
-	if !codeVerifierRegex.MatchString(codeVerifier) {
+	// Only S256 method is supported
+	if ad.CodeChallengeMethod != PKCECodeChallengeMethodS256 {
 		return false
 	}
 
-	// Only S256 method is supported
-	if ad.CodeChallengeMethod != PKCECodeChallengeMethodS256 {
+	// Validate code verifier format (unreserved characters from RFC 3986)
+	if !codeVerifierRegex.MatchString(codeVerifier) {
 		return false
 	}
 

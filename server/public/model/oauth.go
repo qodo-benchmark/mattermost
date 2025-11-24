@@ -193,7 +193,7 @@ func (a *OAuthApp) validatePublicClientGrant(grantType, clientSecret, codeVerifi
 // validateConfidentialClientGrant validates confidential client authentication
 func (a *OAuthApp) validateConfidentialClientGrant(grantType, clientSecret string) *AppError {
 	// Confidential clients must provide correct client secret
-	if subtle.ConstantTimeCompare([]byte(a.ClientSecret), []byte(clientSecret)) == 0 {
+	if a.ClientSecret != clientSecret {
 		return NewAppError("OAuthApp.validateConfidentialClientGrant", "model.oauth.validate_grant.credentials.app_error", nil, "app_id="+a.Id, http.StatusUnauthorized)
 	}
 
