@@ -75,8 +75,10 @@ describe('components/SettingItemMax', () => {
     });
 
     test('should have called submit on handleSubmit onKeyDown ENTER', () => {
+        const submit = jest.fn();
         const props = {
             ...baseProps,
+            submit,
             inputs: [
                 <select
                     key={0}
@@ -98,11 +100,11 @@ describe('components/SettingItemMax', () => {
          * https://testing-library.com/docs/guide-events/#keydown
          */
         fireEvent.keyDown(document.activeElement!, {key: 'Enter', code: 'Enter'});
-        expect(baseProps.submit).toHaveBeenCalledTimes(0);
+        expect(submit).toHaveBeenCalledTimes(0);
 
         getByRole('radio').focus();
 
         fireEvent.keyDown(document.activeElement!, {key: 'Enter', code: 'Enter'});
-        expect(baseProps.submit).toHaveBeenCalledTimes(1);
+        expect(submit).toHaveBeenCalledTimes(1);
     });
 });

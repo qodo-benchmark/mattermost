@@ -76,10 +76,8 @@ const SettingItemMax = ({
     const handleSubmit = useCallback((e: React.MouseEvent | KeyboardEvent) => {
         e.preventDefault();
 
-        if (setting && submitFromProps) {
+        if (submitFromProps) {
             submitFromProps(setting);
-        } else if (submitFromProps) {
-            submitFromProps();
         }
     }, [setting, submitFromProps]);
 
@@ -113,10 +111,6 @@ const SettingItemMax = ({
 
         document.addEventListener('keydown', onKeyDown);
 
-        return () => {
-            document.removeEventListener('keydown', onKeyDown);
-        };
-
         /* eslint-disable-next-line react-hooks/exhaustive-deps --
          * This 'useEffect' should only run once during mount.
          **/
@@ -124,10 +118,10 @@ const SettingItemMax = ({
 
     const handleUpdateSection = useCallback(
         (e: React.MouseEvent) => {
+            e.preventDefault();
             if (updateSection) {
                 updateSection(section);
             }
-            e.preventDefault();
         }, [section, updateSection],
     );
 
@@ -180,7 +174,7 @@ const SettingItemMax = ({
             <SaveButton
                 defaultMessage={saveButtonText}
                 saving={saving}
-                disabled={saving || isValid === false}
+                disabled={isValid === false}
                 onClick={handleSubmit}
                 btnClass={saveButtonClassName}
             />
@@ -210,7 +204,7 @@ const SettingItemMax = ({
 
     if (infoPosition === 'top') {
         listContent = (
-            <div>
+            <div className='setting-list-item'>
                 {extraInfo}
                 {inputs}
             </div>
@@ -271,5 +265,5 @@ const SettingItemMax = ({
     );
 };
 
-export default React.memo(SettingItemMax);
+export default SettingItemMax;
 
