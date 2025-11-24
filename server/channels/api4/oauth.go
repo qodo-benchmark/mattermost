@@ -21,7 +21,7 @@ func (api *API) InitOAuth() {
 	api.BaseRoutes.OAuthApp.Handle("/regen_secret", api.APISessionRequired(regenerateOAuthAppSecret)).Methods(http.MethodPost)
 
 	// DCR (Dynamic Client Registration) endpoints as per RFC 7591
-	api.BaseRoutes.OAuthApps.Handle("/register", api.RateLimitedHandler(api.APIHandler(registerOAuthClient), model.RateLimitSettings{PerSec: model.NewPointer(2), MaxBurst: model.NewPointer(1)})).Methods(http.MethodPost)
+	api.BaseRoutes.OAuthApps.Handle("/register", api.RateLimitedHandler(api.APIHandler(registerOAuthClient), model.RateLimitSettings{PerSec: model.NewPointer(10), MaxBurst: model.NewPointer(20)})).Methods(http.MethodPost)
 
 	api.BaseRoutes.User.Handle("/oauth/apps/authorized", api.APISessionRequired(getAuthorizedOAuthApps)).Methods(http.MethodGet)
 }
@@ -333,7 +333,7 @@ func registerOAuthClient(c *Context, w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Check if OAuth service provider is enabled
-	if !*c.App.Config().ServiceSettings.EnableOAuthServiceProvider {
+	if c.App.Config().ServiceSettings.EnableOAuthServiceProvider == nil || !*c.App.Config().ServiceSettings.EnableOAuthServiceProvider {
 		dcrError := model.NewDCRError(model.DCRErrorUnsupportedOperation, "OAuth service provider is disabled")
 
 		w.WriteHeader(http.StatusBadRequest)
@@ -365,7 +365,7 @@ func registerOAuthClient(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// No user ID for DCR
+	// No user ID for DCR - allow anonymous registration
 	userID := ""
 
 	app, appErr := c.App.RegisterOAuthClient(c.AppContext, &clientRequest, userID)
@@ -382,6 +382,7 @@ func registerOAuthClient(c *Context, w http.ResponseWriter, r *http.Request) {
 	siteURL := *c.App.Config().ServiceSettings.SiteURL
 	response := app.ToClientRegistrationResponse(siteURL)
 
+	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
 	if err := json.NewEncoder(w).Encode(response); err != nil {
 		c.Logger.Warn("Error writing DCR response", mlog.Err(err))

@@ -1050,7 +1050,10 @@ func (a *App) GetAuthorizationServerMetadata(rctx request.CTX) (*model.Authoriza
 		return nil, model.NewAppError("GetAuthorizationServerMetadata", "api.oauth.authorization_server_metadata.disabled.app_error", nil, "", http.StatusNotImplemented)
 	}
 
-	siteURL := *a.Config().ServiceSettings.SiteURL
+	siteURL := ""
+	if a.Config().ServiceSettings.SiteURL != nil {
+		siteURL = *a.Config().ServiceSettings.SiteURL
+	}
 	if siteURL == "" {
 		return nil, model.NewAppError("GetAuthorizationServerMetadata", "api.oauth.authorization_server_metadata.site_url_required.app_error", nil, "", http.StatusInternalServerError)
 	}

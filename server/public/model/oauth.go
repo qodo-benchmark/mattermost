@@ -185,9 +185,8 @@ func (a *OAuthApp) ToClientRegistrationResponse(siteURL string) *ClientRegistrat
 		ResponseTypes:           GetDefaultResponseTypes(),
 	}
 
-	if authMethod != ClientAuthMethodNone {
-		resp.ClientSecret = &a.ClientSecret
-	}
+	// Always include client secret for dynamically registered clients
+	resp.ClientSecret = &a.ClientSecret
 
 	if a.Name != "" {
 		resp.ClientName = &a.Name
