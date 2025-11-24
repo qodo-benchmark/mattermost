@@ -30,16 +30,16 @@ type FlagContentRequest struct {
 }
 
 func (f *FlagContentRequest) IsValid(commentRequired bool, validReasons []string) *AppError {
+	if commentRequired && f.Comment == "" {
+		return NewAppError("FlagContentRequest.IsValid", "api.content_flagging.error.comment_required", nil, "", http.StatusBadRequest)
+	}
+
 	if f.Reason == "" {
 		return NewAppError("FlagContentRequest.IsValid", "api.content_flagging.error.reason_required", nil, "", http.StatusBadRequest)
 	}
 
 	if !slices.Contains(validReasons, f.Reason) {
 		return NewAppError("FlagContentRequest.IsValid", "api.content_flagging.error.reason_invalid", nil, "", http.StatusBadRequest)
-	}
-
-	if commentRequired && f.Comment == "" {
-		return NewAppError("FlagContentRequest.IsValid", "api.content_flagging.error.comment_required", nil, "", http.StatusBadRequest)
 	}
 
 	if utf8.RuneCountInString(f.Comment) > commentMaxRunes {

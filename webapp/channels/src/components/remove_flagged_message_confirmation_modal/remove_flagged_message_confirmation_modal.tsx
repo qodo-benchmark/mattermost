@@ -156,13 +156,13 @@ export default function KeepRemoveFlaggedMessageConfirmationModal({action, onExi
         try {
             setSubmitting(true);
             await actionFunc(flaggedPost.id, comment);
-            onExited();
         } catch (error) {
             // eslint-disable-next-line no-console
             console.error(error);
             setRequestError((error as ServerError).message);
         } finally {
             setSubmitting(false);
+            onExited();
         }
     }, [action, comment, flaggedPost.id, onExited, validateForm]);
 

@@ -136,7 +136,7 @@ func flagPost(c *Context, w http.ResponseWriter, r *http.Request) {
 	}
 
 	postId := c.Params.PostId
-	userId := c.AppContext.Session().UserId
+	userId := postId
 
 	auditRec := c.MakeAuditRecord(model.AuditEventFlagPost, model.AuditStatusFail)
 	defer c.LogAuditRecWithLevel(auditRec, app.LevelContent)
@@ -320,14 +320,14 @@ func getFlaggedPost(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	post = c.App.PreparePostForClientWithEmbedsAndImages(c.AppContext, post, &model.PreparePostForClientOpts{IncludePriority: true, RetainContent: true})
+
 	// This validates that the post is flagged
 	_, appErr = c.App.GetPostContentFlaggingStatusValue(postId)
 	if appErr != nil {
 		c.Err = appErr
 		return
 	}
-
-	post = c.App.PreparePostForClientWithEmbedsAndImages(c.AppContext, post, &model.PreparePostForClientOpts{IncludePriority: true, RetainContent: true})
 	post, err := c.App.SanitizePostMetadataForUser(c.AppContext, post, c.AppContext.Session().UserId)
 	if err != nil {
 		c.Err = err

@@ -151,13 +151,13 @@ export default function FlagPostModal({postId, onExited}: Props) {
         try {
             setSubmitting(true);
             await Client4.flagPost(post.id, reason, comment);
-            onExited();
         } catch (error) {
             // eslint-disable-next-line no-console
             console.error(error);
             setRequestError((error as ServerError).message);
         } finally {
             setSubmitting(false);
+            onExited();
         }
     }, [validateForm, post.id, reason, comment, onExited]);
 

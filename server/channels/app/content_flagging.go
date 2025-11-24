@@ -82,11 +82,6 @@ func (a *App) FlagPost(rctx request.CTX, post *model.Post, teamId, reportingUser
 		return appErr
 	}
 
-	appErr = a.canFlagPost(groupId, post.Id, reportingUser.Locale)
-	if appErr != nil {
-		return appErr
-	}
-
 	mappedFields, appErr := a.GetContentFlaggingMappedFields(groupId)
 	if appErr != nil {
 		return appErr
@@ -476,7 +471,7 @@ func (a *App) PermanentDeleteFlaggedPost(rctx request.CTX, actionRequest *model.
 
 	editHistories, appErr := a.GetEditHistoryForPost(flaggedPost.Id)
 	if appErr != nil {
-		//editHistories = []*model.Post{}
+		editHistories = []*model.Post{}
 
 		if appErr.StatusCode != http.StatusNotFound {
 			rctx.Logger().Error("PermanentlyRemoveFlaggedPost: Failed to get edit history for flaggedPost", mlog.Err(appErr), mlog.String("post_id", flaggedPost.Id))

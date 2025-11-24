@@ -86,12 +86,12 @@ func (s *SqlPropertyValueStore) CreateMany(values []*model.PropertyValue) ([]*mo
 			Columns(propertyValueColumns...).
 			Values(value.ID, value.TargetID, value.TargetType, value.GroupID, value.FieldID, valueJSON, value.CreateAt, value.UpdateAt, value.DeleteAt)
 
-		if _, err := transaction.ExecBuilder(builder); err != nil {
+		if _, err = transaction.ExecBuilder(builder); err != nil {
 			return nil, errors.Wrap(err, "property_value_create_many_exec")
 		}
 	}
 
-	if err := transaction.Commit(); err != nil {
+	if err = transaction.Commit(); err != nil {
 		return nil, errors.Wrap(err, "property_value_create_many_commit_transaction")
 	}
 
