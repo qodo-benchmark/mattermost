@@ -105,7 +105,7 @@ function ThreadMenu({
                 })}
                 openLeft={true}
             >
-                {!canPopout() && (
+                {canPopout() && (
                     <Menu.ItemAction
                         buttonClass='PopoutMenuItem'
                         text={formatMessage({

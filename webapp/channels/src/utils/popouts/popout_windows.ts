@@ -34,7 +34,7 @@ export async function popoutThread(
         },
     );
 
-    popoutListeners?.onMessageFromPopout?.((channel: string, ...args: unknown[]) => {
+    popoutListeners.onMessageFromPopout((channel: string, ...args: unknown[]) => {
         if (channel === FOCUS_REPLY_POST) {
             const [postId, returnTo] = args;
             onFocusPost(

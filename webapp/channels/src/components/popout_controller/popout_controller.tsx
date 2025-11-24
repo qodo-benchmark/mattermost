@@ -25,13 +25,13 @@ const PopoutController: React.FC<RouteComponentProps> = (routeProps) => {
     useEffect(() => {
         document.body.classList.add('app__body', 'popout');
         dispatch(getProfiles());
-    }, []);
+    }, [dispatch]);
 
     useEffect(() => {
         if (currentUserId) {
             dispatch(getStatusesByIds([currentUserId]));
         }
-    }, [dispatch, currentUserId]);
+    }, [currentUserId]);
 
     return (
         <LoggedIn {...routeProps}>

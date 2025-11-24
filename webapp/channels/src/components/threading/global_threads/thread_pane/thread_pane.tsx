@@ -82,8 +82,8 @@ const ThreadPane = ({
         dispatch(setThreadFollow(currentUserId, currentTeamId, threadId, !isFollowing));
     }, [dispatch, currentUserId, currentTeamId, threadId, isFollowing]);
 
-    const popout = useCallback(() => {
-        popoutThread(intl, threadId, team, (postId, returnTo) => {
+    const popout = useCallback(async () => {
+        await popoutThread(intl, threadId, team, (postId, returnTo) => {
             dispatch(focusPost(postId, returnTo, currentUserId, {skipRedirectReplyPermalink: true}));
         });
     }, [threadId, team, intl, dispatch, currentUserId]);

@@ -85,7 +85,7 @@ class RhsHeaderPost extends React.PureComponent<Props> {
         if (!currentTeam) {
             return;
         }
-        await popoutThread(intl, rootPostId, currentTeam.name, (postId, returnTo) => {
+        popoutThread(intl, rootPostId, currentTeam.name, (postId, returnTo) => {
             focusPost(postId, returnTo, currentUserId, {skipRedirectReplyPermalink: true});
         });
     };

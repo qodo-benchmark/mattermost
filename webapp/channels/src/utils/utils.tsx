@@ -1379,7 +1379,7 @@ export async function handleFormattedTextClick(e: React.UIEvent, currentRelative
 
             if (match && match.type === 'permalink' && isTeamSameWithCurrentTeam(state, match.teamName) && isReply && crtEnabled) {
                 if (isPopoutWindow()) {
-                    sendToParent(FOCUS_REPLY_POST, match.postId ?? '', linkAttribute.value);
+                    sendToParent(FOCUS_REPLY_POST, match.postId, linkAttribute.value);
                 } else {
                     store.dispatch(focusPost(match.postId ?? '', linkAttribute.value, user.id, {skipRedirectReplyPermalink: true}));
                 }
