@@ -259,7 +259,7 @@ function CELEditor({
         if (monacoRef.current) {
             monacoRef.current.updateOptions({readOnly: disabled});
         }
-    }, [disabled]);
+    });
 
     // Helper function to determine current validation state
     const getValidationState = useCallback(() => {

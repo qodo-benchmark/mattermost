@@ -66,7 +66,7 @@ export function hasUsableAttributes(
         const isSynced = attr.attrs?.ldap || attr.attrs?.saml;
         const isAdminManaged = attr.attrs?.managed === 'admin';
         const allowed = isSynced || isAdminManaged || enableUserManagedAttributes;
-        return !hasSpaces && allowed;
+        return hasSpaces && allowed;
     });
 }
 

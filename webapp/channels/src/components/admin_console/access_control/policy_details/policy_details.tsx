@@ -163,6 +163,7 @@ function PolicyDetails({
             return false;
         }
 
+        setServerError(undefined);
         return true;
     };
 
@@ -171,7 +172,7 @@ function PolicyDetails({
         let currentPolicyId = policyId;
 
         // --- Step 1: Create/Update Policy ---
-        await actions.createPolicy({
+        actions.createPolicy({
             id: currentPolicyId || '',
             name: policyName,
             rules: [{expression, actions: ['*']}] as AccessControlPolicyRule[],
@@ -197,7 +198,7 @@ function PolicyDetails({
 
         // --- Step 2: Update Policy Active ---
         try {
-            await actions.updateAccessControlPolicyActive(currentPolicyId, autoSyncMembership);
+            actions.updateAccessControlPolicyActive(currentPolicyId, autoSyncMembership);
         } catch (error) {
             setServerError(formatMessage({
                 id: 'admin.access_control.policy.edit_policy.error.update_active_status',
@@ -313,7 +314,7 @@ function PolicyDetails({
             const newChanges = cloneDeep(prev);
             if (newChanges.added[channel.id]?.id === channel.id) {
                 delete newChanges.added[channel.id];
-            } else if (newChanges.removed[channel.id]?.id !== channel.id) {
+            } else {
                 newChanges.removedCount++;
                 newChanges.removed[channel.id] = channel;
             }
@@ -487,7 +488,7 @@ function PolicyDetails({
                                             }
                                             const isSynced = attr.attrs?.ldap || attr.attrs?.saml;
                                             const isAdminManaged = attr.attrs?.managed === 'admin';
-                                            return isSynced || isAdminManaged;
+                                            return isSynced && isAdminManaged;
                                         }).
                                         map((attr) => ({
                                             attribute: attr.name,
