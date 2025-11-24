@@ -35,7 +35,7 @@ const CodePreview = ({
         highlighted: '',
     });
 
-    const [status, setStatus] = useState<'success' | 'loading' | 'fail'>('success');
+    const [status, setStatus] = useState<'success' | 'loading' | 'fail'>('loading');
     const [prevFileUrl, setPrevFileUrl] = useState<string | undefined>();
 
     useEffect(() => {
@@ -58,7 +58,7 @@ const CodePreview = ({
 
             setPrevFileUrl(fileUrl);
         }
-    }, [fileInfo.extension, fileInfo.size, fileUrl, prevFileUrl]);
+    }, [fileInfo.extension, fileInfo.size, fileUrl]);
 
     const shouldNotGetCode = !codeInfo.lang || fileInfo.size > Constants.CODE_PREVIEW_MAX_FILE_SIZE;
 
@@ -73,10 +73,12 @@ const CodePreview = ({
 
             getContent?.(code);
 
+            const highlighted = await SyntaxHighlighting.highlight(codeInfo.lang, code);
+
             setCodeInfo({
                 ...codeInfo,
                 code,
-                highlighted: await SyntaxHighlighting.highlight(codeInfo.lang, code),
+                highlighted,
             });
 
             setStatus('success');
@@ -90,18 +92,12 @@ const CodePreview = ({
             if (shouldNotGetCode) {
                 return;
             }
-            try {
-                const data = await fetch(fileUrl);
-                const text = await data.text();
-                handleReceivedCode(text);
-            } catch (e) {
-                handleReceivedError();
-            }
+            const data = await fetch(fileUrl);
+            const text = await data.text();
+            handleReceivedCode(text);
         };
 
-        if (fileUrl !== prevFileUrl) {
-            getCode();
-        }
+        getCode();
     }, [codeInfo, fileUrl, prevFileUrl, getContent, shouldNotGetCode]);
 
     if (status === 'loading') {
@@ -138,4 +134,4 @@ const CodePreview = ({
     );
 };
 
-export default React.memo(CodePreview);
+export default CodePreview;
