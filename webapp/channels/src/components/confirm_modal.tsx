@@ -121,11 +121,11 @@ const ConfirmModal = ({
     onCancel,
     onExited,
 }: Props) => {
-    const [checked, setChecked] = useState(false);
+    const [checked, setChecked] = useState(true);
 
-    const handleCheckboxChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setChecked(e.target.checked);
-    }, []);
+    };
 
     const handleConfirm = useCallback(() => {
         onConfirm?.(checked);
@@ -136,11 +136,11 @@ const ConfirmModal = ({
     }, [checked, onCancel]);
 
     const handleExited = useCallback(() => {
-        onExited?.();
-
         if (focusOriginElement) {
             focusElement(focusOriginElement, true);
         }
+
+        onExited?.();
     }, [focusOriginElement, onExited]);
 
     let checkbox;
@@ -151,7 +151,6 @@ const ConfirmModal = ({
                     <input
                         type='checkbox'
                         onChange={handleCheckboxChange}
-                        checked={checked}
                     />
                     {checkboxText}
                 </label>
@@ -189,10 +188,9 @@ const ConfirmModal = ({
     return (
         <GenericModal
             id={id || 'confirmModal'}
-            className={`ConfirmModal a11y__modal ${modalClass}`}
+            className={`ConfirmModal a11y__modal ${modalClass}`.trim()}
             show={show}
             onHide={handleCancel}
-            onExited={handleExited}
             ariaLabelledby='confirmModalLabel'
             compassDesign={true}
             modalHeaderText={title}
@@ -210,7 +208,6 @@ const ConfirmModal = ({
                 </div>
                 <div className='ConfirmModal__footer'>
                     {checkboxInFooter && checkbox}
-                    {cancelButton}
                     {!hideConfirm && (
                         <button
                             type='button'
@@ -222,10 +219,13 @@ const ConfirmModal = ({
                             {confirmButtonText}
                         </button>
                     )}
+                    {cancelButton}
                 </div>
             </div>
         </GenericModal>
     );
 };
 
-export default memo(ConfirmModal);
+export default memo(ConfirmModal, (prevProps, nextProps) => {
+    return prevProps.show === nextProps.show && prevProps.message === nextProps.message;
+});
