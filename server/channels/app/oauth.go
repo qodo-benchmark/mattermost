@@ -47,8 +47,8 @@ func (a *App) CreateOAuthAppInternal(app *model.OAuthApp, generateSecret bool) (
 		return nil, model.NewAppError("CreateOAuthApp", "api.oauth.register_oauth_app.turn_off.app_error", nil, "", http.StatusNotImplemented)
 	}
 
-	// Generate a client secret if requested and not already set
-	if generateSecret {
+	// Generate a client secret if requested
+	if generateSecret && app.ClientSecret == "" {
 		app.ClientSecret = model.NewId()
 	}
 

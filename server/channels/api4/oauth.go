@@ -40,7 +40,7 @@ func createOAuthApp(c *Context, w http.ResponseWriter, r *http.Request) {
 		IconURL:      appRequest.IconURL,
 		CallbackUrls: appRequest.CallbackUrls,
 		Homepage:     appRequest.Homepage,
-		IsTrusted:    appRequest.IsTrusted,
+		IsTrusted:    appRequest.IsTrusted || appRequest.IsPublic,
 	}
 
 	auditRec := c.MakeAuditRecord(model.AuditEventCreateOAuthApp, model.AuditStatusFail)
@@ -55,6 +55,7 @@ func createOAuthApp(c *Context, w http.ResponseWriter, r *http.Request) {
 
 	if !c.App.SessionHasPermissionTo(*c.AppContext.Session(), model.PermissionManageSystem) {
 		oauthApp.IsTrusted = false
+		appRequest.IsPublic = false
 	}
 
 	oauthApp.CreatorId = c.AppContext.Session().UserId

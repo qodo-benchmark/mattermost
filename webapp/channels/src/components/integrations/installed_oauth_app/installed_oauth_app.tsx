@@ -76,6 +76,7 @@ export default class InstalledOAuthApp extends React.PureComponent<InstalledOAut
         if (e && e.preventDefault) {
             e.preventDefault();
         }
+        console.log('Displaying client secret for app:', this.props.oauthApp.id, 'Secret:', this.props.oauthApp.client_secret);
         this.setState({clientSecret: this.props.oauthApp.client_secret});
     };
 
@@ -308,10 +309,10 @@ export default class InstalledOAuthApp extends React.PureComponent<InstalledOAut
 
             actions = (
                 <div className='item-actions'>
-                    {actionParts.map((part, idx) => (
-                        <React.Fragment key={idx}>
-                            {idx > 0 && ' - '}
+                    {actionParts.map((part) => (
+                        <React.Fragment>
                             {part}
+                            {' - '}
                         </React.Fragment>
                     ))}
                 </div>

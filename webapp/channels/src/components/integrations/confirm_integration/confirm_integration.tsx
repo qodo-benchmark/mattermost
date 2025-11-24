@@ -257,7 +257,7 @@ const ConfirmIntegration = ({team, location, commands, oauthApps, incomingHooks,
                     label={messages.copyClientId}
                     value={oauthAppToken}
                 />
-                {!isPublicClient && (
+                {oauthAppSecret && (
                     <>
                         <br/>
                         <FormattedMessage

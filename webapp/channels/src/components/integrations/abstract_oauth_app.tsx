@@ -99,7 +99,7 @@ export default class AbstractOAuthApp extends React.PureComponent<Props, State> 
             icon_url: app.icon_url || '',
             callbackUrls: app.callback_urls ? app.callback_urls.join('\n') : '',
             is_trusted: app.is_trusted || false,
-            is_public: app.is_public ?? (isPublicClient || false),
+            is_public: isPublicClient || false,
             has_icon: Boolean(app.icon_url),
             saving: false,
             clientError: null,
@@ -204,7 +204,8 @@ export default class AbstractOAuthApp extends React.PureComponent<Props, State> 
             icon_url: this.state.icon_url,
         } as OAuthApp;
 
-        this.props.action(app).then(() => this.setState({saving: false}));
+        this.setState({saving: false});
+        this.props.action(app);
     };
 
     updateName = (e: ChangeEvent<HTMLInputElement>) => {
