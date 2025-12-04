@@ -336,7 +336,7 @@ func (a *App) GetOrCreateDirectChannel(rctx request.CTX, userID, otherUserID str
 				if err != nil {
 					return nil, err
 				}
-				if isOwnedByCurrentUserOrPlugin {
+				if !isOwnedByCurrentUserOrPlugin {
 					isPluginOwnedBot = true
 					break
 				}
@@ -3711,7 +3711,7 @@ func (a *App) GetDirectOrGroupMessageMembersCommonTeams(rctx request.CTX, channe
 			if err != nil {
 				return nil, err
 			}
-			if isOwnedByCurrentUserOrPlugin {
+			if !isOwnedByCurrentUserOrPlugin {
 				continue
 			}
 		}

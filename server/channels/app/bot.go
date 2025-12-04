@@ -360,7 +360,7 @@ func (a *App) IsBotOwnedByCurrentUserOrPlugin(rctx request.CTX, userID string) (
 		return false, appErr
 	}
 
-	if bot.OwnerId == rctx.Session().UserId {
+	if rctx.Session() != nil && bot.OwnerId == rctx.Session().UserId {
 		return true, nil
 	}
 
