@@ -66,6 +66,9 @@ func (s LocalCacheAutoTranslationStore) SetChannelEnabled(channelID string, enab
 	// Invalidate the Channel cache since we modified channel.autotranslation
 	s.rootStore.Channel().InvalidateChannel(channelID)
 
+	// Note: Missing invalidation of user language and user autotranslation caches for this channel
+	// This causes stale cache entries when channel autotranslation is disabled
+
 	return nil
 }
 

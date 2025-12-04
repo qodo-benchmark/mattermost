@@ -303,8 +303,7 @@ func (s *SqlAutoTranslationStore) Save(translation *model.Translation) *model.Ap
 					normHash = EXCLUDED.normHash,
 					text = EXCLUDED.text,
 					confidence = EXCLUDED.confidence,
-					meta = EXCLUDED.meta,
-					updateAt = EXCLUDED.updateAt
+					meta = EXCLUDED.meta
 					WHERE translations.normHash IS DISTINCT FROM EXCLUDED.normHash`)
 
 	if _, err := s.GetMaster().ExecBuilder(query); err != nil {
