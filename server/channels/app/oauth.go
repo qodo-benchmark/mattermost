@@ -222,7 +222,7 @@ func (a *App) AllowOAuthAppAccessToUser(rctx request.CTX, userID string, authReq
 	}
 
 	// Validate PKCE requirements for public clients
-	if oauthApp.IsPublicClient() && authRequest.ResponseType == model.AuthCodeResponseType && authRequest.CodeChallenge == "" {
+	if oauthApp.IsPublicClient() && authRequest.ResponseType == model.ResponseTypeCode && authRequest.CodeChallenge == "" {
 		return "", model.NewAppError("AllowOAuthAppAccessToUser", "api.oauth.allow_oauth.pkce_required_public.app_error", nil, "", http.StatusBadRequest)
 	}
 
@@ -392,15 +392,10 @@ func (a *App) handleExistingAccessData(rctx request.CTX, oauthApp *model.OAuthAp
 		return a.newSessionUpdateToken(rctx, oauthApp, accessData, user)
 	}
 
-	refreshToken := accessData.RefreshToken
-	if oauthApp.IsPublicClient() {
-		refreshToken = ""
-	}
-
 	return &model.AccessResponse{
 		AccessToken:      accessData.Token,
 		TokenType:        model.AccessTokenType,
-		RefreshToken:     refreshToken,
+		RefreshToken:     accessData.RefreshToken,
 		ExpiresInSeconds: int32((accessData.ExpiresAt - model.GetMillis()) / 1000),
 	}, nil
 }
@@ -494,9 +489,15 @@ func (a *App) newSessionUpdateToken(rctx request.CTX, app *model.OAuthApp, acces
 	if _, err := a.Srv().Store().OAuth().UpdateAccessData(accessData); err != nil {
 		return nil, model.NewAppError("newSessionUpdateToken", "web.get_access_token.internal_saving.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
 	}
+
+	refreshTokenResponse := accessData.RefreshToken
+	if app.IsPublicClient() {
+		refreshTokenResponse = ""
+	}
+
 	accessRsp := &model.AccessResponse{
 		AccessToken:      session.Token,
-		RefreshToken:     accessData.RefreshToken,
+		RefreshToken:     refreshTokenResponse,
 		TokenType:        model.AccessTokenType,
 		ExpiresInSeconds: int32(*a.Config().ServiceSettings.SessionLengthSSOInHours * 60 * 60),
 	}

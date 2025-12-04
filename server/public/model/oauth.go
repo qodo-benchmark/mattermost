@@ -205,22 +205,13 @@ func NewOAuthAppFromClientRegistration(req *ClientRegistrationRequest, creatorId
 		CreatorId:               creatorId,
 		CallbackUrls:            req.RedirectURIs,
 		IsDynamicallyRegistered: true,
+		ClientSecret:            NewId(),
 	}
 
 	if req.ClientName != nil {
 		app.Name = *req.ClientName
 	} else {
 		app.Name = "Dynamically Registered Client"
-	}
-
-	// Generate client secret based on requested auth method, default to confidential client
-	requestedAuthMethod := ClientAuthMethodClientSecretPost
-	if req.TokenEndpointAuthMethod != nil {
-		requestedAuthMethod = *req.TokenEndpointAuthMethod
-	}
-
-	if requestedAuthMethod != ClientAuthMethodNone {
-		app.ClientSecret = NewId()
 	}
 
 	if req.ClientURI != nil {
