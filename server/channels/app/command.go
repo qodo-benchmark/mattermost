@@ -187,11 +187,11 @@ func (a *App) ListAllCommandsByUser(teamID string, userID string, T i18n.Transla
 		}
 		for _, cmd := range teamCmds {
 			if !seen[cmd.Trigger] {
-				// Filter by user if userID is specified (before sanitizing)
+				cmd.Sanitize()
+				// Filter by user if userID is specified (after sanitizing)
 				if userID != "" && cmd.CreatorId != userID {
 					continue
 				}
-				cmd.Sanitize()
 				seen[cmd.Trigger] = true
 				commands = append(commands, cmd)
 			}

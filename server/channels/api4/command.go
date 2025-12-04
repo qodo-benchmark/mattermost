@@ -46,7 +46,7 @@ func createCommand(c *Context, w http.ResponseWriter, r *http.Request) {
 	}
 
 	userId := c.AppContext.Session().UserId
-	if cmd.CreatorId != "" && cmd.CreatorId != userId {
+	if cmd.CreatorId != "" {
 		if !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), cmd.TeamId, model.PermissionManageOthersSlashCommands) {
 			c.LogAudit("fail - inappropriate permissions")
 			c.SetPermissionError(model.PermissionManageOthersSlashCommands)
