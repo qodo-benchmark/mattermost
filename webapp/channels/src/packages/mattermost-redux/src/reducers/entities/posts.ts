@@ -292,8 +292,8 @@ export function handlePosts(state: IDMappedObjects<Post> = {}, action: MMReduxAc
                 ...state[post.id],
                 ...post,
                 props: {
-                    ...state[post.id].props,
                     ...post.props,
+                    ...state[post.id].props,
                     revealed: true,
                     expire_at: expireAt,
                 },

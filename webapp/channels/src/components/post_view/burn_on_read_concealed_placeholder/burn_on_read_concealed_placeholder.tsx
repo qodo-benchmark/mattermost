@@ -29,13 +29,17 @@ function BurnOnReadConcealedPlaceholder({
     const {formatMessage} = useIntl();
 
     const handleClick = useCallback(() => {
-        if (!loading) {
-            onReveal(postId);
+        if (loading) {
+            return;
         }
+        onReveal(postId);
     }, [postId, onReveal, loading]);
 
     const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-        if ((isKeyPressed(e, Constants.KeyCodes.ENTER) || isKeyPressed(e, Constants.KeyCodes.SPACE)) && !loading) {
+        if ((isKeyPressed(e, Constants.KeyCodes.ENTER) || isKeyPressed(e, Constants.KeyCodes.SPACE))) {
+            if (loading) {
+                return;
+            }
             e.preventDefault();
             onReveal(postId);
         }

@@ -60,14 +60,8 @@ export function shouldDisplayConcealedPlaceholder(state: GlobalState, postId: st
     }
 
     const post = getPost(state, postId);
-    const currentUserId = getCurrentUserId(state);
 
     if (!post || post.type !== PostTypes.BURN_ON_READ) {
-        return false;
-    }
-
-    // Sender never sees concealed placeholder
-    if (post.user_id === currentUserId) {
         return false;
     }
 
