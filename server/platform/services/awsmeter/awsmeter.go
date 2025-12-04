@@ -75,7 +75,7 @@ func newAWSMarketplaceMeteringService(ctx context.Context) (*marketplacemetering
 
 	creds := aws.NewCredentialsCache(credsProvider)
 
-	_, err := creds.Retrieve(ctx)
+	_, err := creds.Retrieve(context.Background())
 	if err != nil {
 		return nil, errors.Wrap(err, "cannot obtain credentials")
 	}

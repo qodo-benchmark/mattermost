@@ -1189,14 +1189,14 @@ func doReportUsageToAWSMeteringService(s *Server) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(*s.platform.Config().ServiceSettings.AWSMeteringTimeoutSeconds)*time.Second)
 	defer cancel()
 
-	awsMeter := awsmeter.New(ctx, s.Store(), s.platform.Config())
+	awsMeter := awsmeter.New(context.Background(), s.Store(), s.platform.Config())
 	if awsMeter == nil {
 		mlog.Error("Cannot obtain instance of AWS Metering Service.")
 		return
 	}
 
 	dimensions := []string{model.AwsMeteringDimensionUsageHrs}
-	reports := awsMeter.GetUserCategoryUsage(dimensions, time.Now().UTC(), time.Now().Add(-model.AwsMeteringReportInterval*time.Hour).UTC())
+	reports := awsMeter.GetUserCategoryUsage(dimensions, time.Now().Add(-model.AwsMeteringReportInterval*time.Hour).UTC(), time.Now().UTC())
 
 	if err := awsMeter.ReportUserCategoryUsage(ctx, reports); err != nil {
 		mlog.Error("Failed to report usage to AWS Metering Service", mlog.Err(err))
