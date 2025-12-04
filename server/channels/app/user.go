@@ -135,14 +135,14 @@ func (a *App) AuthenticateUserForGuestMagicLink(rctx request.CTX, tokenString st
 		return nil, model.NewAppError("AuthenticateUserForGuestMagicLink", "api.user.guest_magic_link.invalid_token_type.app_error", nil, "", http.StatusBadRequest)
 	}
 
+	if token.IsExpired() {
+		return nil, model.NewAppError("AuthenticateUserForGuestMagicLink", "api.user.guest_magic_link.expired_token.app_error", nil, "", http.StatusBadRequest)
+	}
+
 	// We have the token we were looking for, so remove it from the database ASAP
 	err = a.Srv().Store().Token().Delete(tokenString)
 	if err != nil {
 		rctx.Logger().Warn("Error while deleting token", mlog.Err(err))
-	}
-
-	if token.IsExpired() {
-		return nil, model.NewAppError("AuthenticateUserForGuestMagicLink", "api.user.guest_magic_link.expired_token.app_error", nil, "", http.StatusBadRequest)
 	}
 
 	// Extract email from token

@@ -2023,11 +2023,6 @@ func login(c *Context, w http.ResponseWriter, r *http.Request) {
 		auditRec.AddMeta("login_method", "guest_magic_link")
 		c.LogAudit("attempt - guest_magic_link")
 
-		if !*c.App.Config().GuestAccountsSettings.EnableGuestMagicLink {
-			c.Err = model.NewAppError("login", "api.user.login.guest_magic_link.disabled.error", nil, "", http.StatusUnauthorized)
-			return
-		}
-
 		user, err = c.App.AuthenticateUserForGuestMagicLink(c.AppContext, magicLinkToken)
 		if err != nil {
 			c.LogAudit("failure - guest_magic_link")

@@ -661,11 +661,10 @@ func (es *Service) SendMagicLinkEmailSelfService(
 				"email": invite,
 			}),
 		)
-	}
-
-	if saveErr := es.store.Token().Save(token); saveErr != nil {
-		mlog.Error("Failed to save guest magic link token", mlog.Err(saveErr))
-		return fmt.Errorf("%w: %v", SaveTokenError, saveErr)
+		if saveErr := es.store.Token().Save(token); saveErr != nil {
+			mlog.Error("Failed to save guest magic link token", mlog.Err(saveErr))
+			return fmt.Errorf("%w: %v", SaveTokenError, saveErr)
+		}
 	}
 
 	// Guest magic link uses SSO-style authentication - clicking the link sends them to the landing page and logs them in directly
