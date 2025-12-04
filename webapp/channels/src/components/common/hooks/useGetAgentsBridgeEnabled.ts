@@ -69,9 +69,9 @@ export default function useGetAgentsBridgeEnabled(): boolean {
         const isConfigChange = msg.event === SocketEvents.CONFIG_CHANGED;
 
         if (isPluginEvent || isConfigChange) {
-            debouncedRefetch();
+            dispatch(getAgentsAction());
         }
-    }, [debouncedRefetch]);
+    }, [dispatch]);
 
     useWebSocket({handler: handleWebSocketMessage});
 

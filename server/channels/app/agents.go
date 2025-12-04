@@ -22,7 +22,7 @@ func (a *App) GetAgents(rctx request.CTX, userID string) (*agentclient.AgentsRes
 	if session := rctx.Session(); session != nil {
 		sessionUserID = session.UserId
 	}
-	client := a.getBridgeClient(sessionUserID)
+	client := a.getBridgeClient(userID)
 
 	agents, err := client.GetAgents(userID)
 	if err != nil {

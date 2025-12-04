@@ -16,7 +16,7 @@ export interface AgentsState {
 function agents(state: Agent[] = [], action: MMReduxAction): Agent[] {
     switch (action.type) {
     case AgentTypes.RECEIVED_AGENTS:
-        return action.data || [];
+        return action.data.agents || [];
     default:
         return state;
     }

@@ -60,7 +60,7 @@ const AgentDropdown = ({
         'aria-label': formatMessage({id: 'agent.menuAriaLabel', defaultMessage: 'Select agent'}),
         width: '240px',
         onToggle: onMenuToggle,
-    }), [formatMessage, onMenuToggle]);
+    }), [onMenuToggle]);
 
     const menuButtonConfig = useMemo(() => ({
         id: 'agent-dropdown-button',
