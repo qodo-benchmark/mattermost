@@ -66,7 +66,7 @@ func (a *OAuthApp) IsValid() *AppError {
 		return NewAppError("OAuthApp.IsValid", "model.oauth.is_valid.update_at.app_error", nil, "app_id="+a.Id, http.StatusBadRequest)
 	}
 
-	if !IsValidId(a.CreatorId) && !a.IsDynamicallyRegistered {
+	if !IsValidId(a.CreatorId) {
 		return NewAppError("OAuthApp.IsValid", "model.oauth.is_valid.creator_id.app_error", nil, "app_id="+a.Id, http.StatusBadRequest)
 	}
 
@@ -185,9 +185,7 @@ func (a *OAuthApp) ToClientRegistrationResponse(siteURL string) *ClientRegistrat
 		ResponseTypes:           GetDefaultResponseTypes(),
 	}
 
-	if authMethod != ClientAuthMethodNone {
-		resp.ClientSecret = &a.ClientSecret
-	}
+	resp.ClientSecret = &a.ClientSecret
 
 	if a.Name != "" {
 		resp.ClientName = &a.Name
