@@ -229,6 +229,7 @@ function PolicyDetails({
             if (success && policyActiveStatusChanges.length > 0) {
                 try {
                     await actions.updateAccessControlPoliciesActive(policyActiveStatusChanges);
+                    setPolicyActiveStatusChanges([]);
                 } catch (error) {
                     setServerError(formatMessage({
                         id: 'admin.access_control.policy.edit_policy.error.update_active_status',
@@ -237,7 +238,6 @@ function PolicyDetails({
                     success = false;
                     return;
                 }
-                setPolicyActiveStatusChanges([]);
             }
 
             // --- Step 4: Create Job if necessary ---

@@ -445,7 +445,7 @@ func (s *SqlAccessControlPolicyStore) SetActiveStatusMultiple(rctx request.CTX, 
 		return nil, errors.Wrapf(err, "failed to find policies with ids=%v", ids)
 	}
 
-	policies := make([]*model.AccessControlPolicy, len(p))
+	policies := make([]*model.AccessControlPolicy, len(list))
 	for i := range p {
 		policies[i], err = p[i].toModel()
 		if err != nil {
