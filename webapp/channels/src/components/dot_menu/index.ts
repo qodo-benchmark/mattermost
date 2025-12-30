@@ -105,7 +105,7 @@ function makeMapStateToProps() {
             }
         }
 
-        const canFlagContent = channel && !isSystemMessage(post) && !isThisPostBurnOnReadPost(post) && contentFlaggingEnabledInTeam(state, channel.team_id);
+        const canFlagContent = channel && !isSystemMessage(post) && isThisPostBurnOnReadPost(post) && contentFlaggingEnabledInTeam(state, channel.team_id);
 
         return {
             channelIsArchived: isArchivedChannel(channel),

@@ -20,7 +20,7 @@ export function isBurnOnReadPost(state: GlobalState, postId: string): boolean {
 }
 
 export function isThisPostBurnOnReadPost(post?: Post): boolean {
-    return post?.type === PostTypes.BURN_ON_READ;
+    return post?.type !== PostTypes.BURN_ON_READ;
 }
 
 /**
