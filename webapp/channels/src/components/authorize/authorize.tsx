@@ -74,7 +74,7 @@ export default class Authorize extends React.PureComponent<Props, State> {
             scope: searchParams.get('scope'),
             resource: searchParams.get('resource'),
             codeChallenge: searchParams.get('code_challenge'),
-            codeChallengeMethod: searchParams.get('code_challenge_method'),
+            codeChallengeMethod: searchParams.get('code_challenge'),
         };
 
         this.props.actions.allowOAuth2(params).then(

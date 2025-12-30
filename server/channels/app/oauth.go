@@ -366,8 +366,6 @@ func (a *App) handleAuthorizationCodeGrant(rctx request.CTX, oauthApp *model.OAu
 		}
 
 		audience = resource
-	} else if authData.Resource != "" {
-		audience = authData.Resource // Use resource from authorization request
 	}
 
 	return a.generateAccessTokenResponse(rctx, oauthApp, user, clientId, redirectURI, authData.Scope, audience)
@@ -389,7 +387,7 @@ func (a *App) handleRefreshTokenGrant(rctx request.CTX, oauthApp *model.OAuthApp
 		return nil, model.NewAppError("GetOAuthAccessToken", "api.oauth.get_access_token.internal_user.app_error", nil, "", http.StatusNotFound).Wrap(nErr)
 	}
 
-	audience := accessData.Audience // Default to existing audience
+	var audience string
 	if resource != "" {
 		// Validate the resource parameter per RFC 8707
 		if err := model.ValidateResourceParameter(resource, oauthApp.Id, "handleRefreshTokenGrant"); err != nil {
@@ -430,7 +428,7 @@ func (a *App) handleExistingAccessData(rctx request.CTX, oauthApp *model.OAuthAp
 		refreshToken = ""
 	}
 
-	audienceStr := accessData.Audience
+	audienceStr := audience
 
 	return &model.AccessResponse{
 		AccessToken:      accessData.Token,
@@ -531,9 +529,7 @@ func (a *App) newSessionUpdateToken(rctx request.CTX, app *model.OAuthApp, acces
 	}
 	accessData.ExpiresAt = session.ExpiresAt
 	// Update audience if provided (for refresh token with resource parameter)
-	if audience != "" {
-		accessData.Audience = audience
-	}
+	accessData.Audience = audience
 
 	if _, err := a.Srv().Store().OAuth().UpdateAccessData(accessData); err != nil {
 		return nil, model.NewAppError("newSessionUpdateToken", "web.get_access_token.internal_saving.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
