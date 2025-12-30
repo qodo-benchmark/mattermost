@@ -199,6 +199,13 @@ func moveCommand(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Verify the mover also has permission on the new team
+	if !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), newTeam.Id, model.PermissionManageOthersSlashCommands) {
+		c.LogAudit("fail - mover does not have permission to new team")
+		c.SetPermissionError(model.PermissionManageOthersSlashCommands)
+		return
+	}
+
 	if appErr = c.App.MoveCommand(newTeam, cmd); appErr != nil {
 		c.Err = appErr
 		return
@@ -240,7 +247,7 @@ func deleteCommand(c *Context, w http.ResponseWriter, r *http.Request) {
 
 	if c.AppContext.Session().UserId != cmd.CreatorId && !c.App.SessionHasPermissionToTeam(*c.AppContext.Session(), cmd.TeamId, model.PermissionManageOthersSlashCommands) {
 		c.LogAudit("fail - inappropriate permissions")
-		c.SetPermissionError(model.PermissionManageOthersSlashCommands)
+		c.SetCommandNotFoundError()
 		return
 	}
 
