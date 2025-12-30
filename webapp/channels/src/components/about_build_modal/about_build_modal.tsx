@@ -131,7 +131,7 @@ export default function AboutBuildModal(props: Props) {
 
         if (license.IsLicensed === 'true') {
             // Show the plan name instead of generic "Enterprise Edition"
-            const skuName = getSkuDisplayName(license.SkuShortName || '', license.IsGovSku === 'true');
+            const skuName = getSkuDisplayName(license.SkuShortName, license.IsGovSku === 'true');
             title = <>{skuName}</>;
             learnMore = (
                 <div>
@@ -158,11 +158,13 @@ export default function AboutBuildModal(props: Props) {
                 </div>
             );
         } else {
+            const skuName = getSkuDisplayName(license.SkuShortName || '', license.IsGovSku === 'true');
             learnMore = (
                 <div>
                     <FormattedMessage
                         id='about.enterpriseEditionLearn'
-                        defaultMessage='Learn more about Enterprise Edition at '
+                        defaultMessage='Learn more about Mattermost {planName} at '
+                        values={{planName: skuName}}
                     />
                     <ExternalLink
                         location='about_build_modal'

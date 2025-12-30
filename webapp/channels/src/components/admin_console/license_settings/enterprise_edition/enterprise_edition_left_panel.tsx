@@ -111,21 +111,9 @@ const EnterpriseEditionLeftPanel = ({
                 </div>
                 <div className='EnterpriseEditionLeftPanel__Subtitle'>
                     <FormattedMessage
-                        id='admin.license.entryEdition.subtitle'
-                        defaultMessage='Entry offers Enterprise Advanced capabilities {limitsLink} designed to support evaluation.'
-                        values={{
-                            limitsLink: (
-                                <ExternalLink
-                                    href={LicenseLinks.ENTRY_LIMITS_INFO}
-                                    location='enterprise_edition_left_panel_entry'
-                                >
-                                    <FormattedMessage
-                                        id='admin.license.entryEdition.limits'
-                                        defaultMessage='with limits'
-                                    />
-                                </ExternalLink>
-                            ),
-                        }}
+                        id='admin.license.enterpriseEdition.subtitle'
+                        defaultMessage='This is an Enterprise Edition for the Mattermost {skuName} plan'
+                        values={{skuName: getSkuDisplayName(unsanitizedLicense.SkuShortName, unsanitizedLicense.IsGovSku === 'true')}}
                     />
                 </div>
                 <div className='have-license-section'>
@@ -203,6 +191,13 @@ const EnterpriseEditionLeftPanel = ({
                     </div>
                 </div>
                 {viewPlansButton}
+            </div>
+            <div className='EnterpriseEditionLeftPanel__Subtitle'>
+                <FormattedMessage
+                    id='admin.license.enterpriseEdition.subtitle'
+                    defaultMessage='This is an Enterprise Edition for the Mattermost {skuName} plan'
+                    values={{skuName}}
+                />
             </div>
             <div className='licenseInformation'>
                 <div className='licenseInformation__Header'>
