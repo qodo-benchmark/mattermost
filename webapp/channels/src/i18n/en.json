@@ -2461,7 +2461,7 @@
   "admin.reset_email.newEmail": "New Email",
   "admin.reset_email.titleResetFor": "Update email for {name}",
   "admin.reset_email.update": "Update",
-  "admin.reset_password.currentPassword": "Current password",
+  "admin.reset_password.currentPassword": "Current Password",
   "admin.reset_password.enterCurrentPassword": "Enter current password",
   "admin.reset_password.enterNewPassword": "Enter new password",
   "admin.reset_password.missing_current": "Please enter your current password.",

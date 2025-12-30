@@ -92,7 +92,7 @@ export default function ResetPasswordModal({
         );
 
         if ('error' in result) {
-            setErrorCurrentPass(result.error.message);
+            setErrorNewPass(result.error.message);
             return;
         }
 

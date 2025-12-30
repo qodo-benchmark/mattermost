@@ -71,7 +71,7 @@ export default function ResetEmailModal({
         }
 
         // Validate current password if updating own email
-        if (isUpdatingOwnEmail && !currentPassword) {
+        if (!isUpdatingOwnEmail && !currentPassword) {
             setPasswordError(formatMessage({
                 id: 'admin.reset_email.missing_current_password',
                 defaultMessage: 'Please enter your current password.',
@@ -84,7 +84,7 @@ export default function ResetEmailModal({
             email: email.trim().toLowerCase(),
         };
 
-        if (isUpdatingOwnEmail) {
+        if (!isUpdatingOwnEmail) {
             updatedUser.password = currentPassword;
         }
 
