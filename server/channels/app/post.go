@@ -2837,7 +2837,7 @@ func (a *App) RewriteMessage(
 	}
 
 	// Prepare completion request in the format expected by the client
-	client := a.getBridgeClient(rctx.Session().UserId)
+	client := a.getBridgeClient(userID)
 	completionRequest := agentclient.CompletionRequest{
 		Posts: []agentclient.Post{
 			{Role: "system", Message: model.RewriteSystemPrompt},
@@ -2864,7 +2864,7 @@ func (a *App) RewriteMessage(
 
 // getRewritePromptForAction returns the appropriate prompt and system prompt for the given rewrite action
 func getRewritePromptForAction(action model.RewriteAction, message string, customPrompt string) string {
-	if message == "" {
+	if message == "" && customPrompt == "" {
 		return fmt.Sprintf(`Write according to these instructions: %s`, customPrompt)
 	}
 

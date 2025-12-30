@@ -107,7 +107,7 @@ const useRewrite = (
             message: originalMessage,
         }, {instant: true});
         if (lastAction) {
-            handleRewrite(lastAction, lastAction === RewriteAction.CUSTOM ? lastPrompt : undefined);
+            handleRewrite(lastAction, lastPrompt);
         }
     }, [draft, handleRewrite, originalMessage, lastAction, lastPrompt, handleDraftChange]);
 
@@ -149,7 +149,7 @@ const useRewrite = (
     }, [isMenuOpen, draft.message]);
 
     useEffect(() => {
-        if (!isProcessing && draft.message.trim() && lastAction) {
+        if (!isProcessing && draft.message.trim()) {
             resetState();
         }
     }, [draft.message]);
